@@ -24,9 +24,13 @@
 
 ## 📸 试玩截图
 
-| 危机碎屏 & 女主祈祷 | P5 漫画风盈利斩击 | GAME OVER 真凶揭晓 |
-| :---: | :---: | :---: |
-| ![危机碎屏](assets/crisis-crack.jpg) | ![华丽盈利](assets/profit-banner.jpg) | ![GAME OVER](assets/game-over.jpg) |
+| 游戏主界面 | 危机碎屏 & 女主祈祷 |
+| :---: | :---: |
+| ![游戏主界面](assets/main-screen.jpg) | ![危机碎屏](assets/crisis-crack.jpg) |
+
+| P5 漫画风盈利斩击 | GAME OVER 真凶揭晓 |
+| :---: | :---: |
+| ![华丽盈利](assets/profit-banner.jpg) | ![GAME OVER](assets/game-over.jpg) |
 
 ---
 
