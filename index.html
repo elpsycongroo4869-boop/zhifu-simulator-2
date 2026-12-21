@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="format-detection" content="telephone=no" />
 <meta name="theme-color" content="#0B0B0E" />
-<title>致富模拟器2 V4.6 · P5 漫画结算弹窗与战报海报版</title>
+<title>致富模拟器2 V4.7 · P5 怪盗界面精炼版</title>
 <style>
   :root {
     --font-display: "Impact", "Arial Black", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -21,18 +21,18 @@
     --cyan: #00E5FF;
 
     --window-bg: #FFFFFF;
-    --panel-bg: #111116;
-    --surface-bg: #1A1A22;
-    --surface-hover: rgba(255, 255, 255, 0.08);
-    --surface-active: rgba(230, 0, 18, 0.22);
+    --panel-bg: #0D0D11;
+    --surface-bg: #16161D;
+    --surface-hover: rgba(255, 255, 255, 0.11);
+    --surface-active: rgba(230, 0, 18, 0.28);
 
-    --border-hairline: rgba(255, 255, 255, 0.16);
+    --border-hairline: rgba(255, 255, 255, 0.24);
     --border-strong: #FFFFFF;
     --edge-highlight: #FFFFFF;
 
     --text-primary: #FFFFFF;
-    --text-secondary: #C5C7D4;
-    --text-tertiary: #8A8DA0;
+    --text-secondary: #E4E6F0;
+    --text-tertiary: #A7ABBE;
     --text-on-stage: #0B0B0E;
 
     --btn-primary-bg: #E60012;
@@ -97,65 +97,78 @@
     overflow: hidden;
   }
 
-  /* Comic Cutout Window Shell */
+  /* Comic Cutout Window Shell — Authentic P5 Sharp Contrast Frame */
   .window-frame {
     width: 100%;
     max-width: 1440px;
     height: 100%;
     max-height: 920px;
     background-color: var(--black);
-    border: 3px solid var(--white);
-    box-shadow: 0 0 0 4px var(--black), 10px 10px 0 var(--black);
+    border: 3.5px solid var(--white);
+    box-shadow: 0 0 0 4.5px var(--black), 12px 12px 0 var(--black);
     display: flex;
     flex-direction: column;
     overflow: hidden;
     position: relative;
   }
 
-  /* Top Explosive Comic Header */
+  /* Top Explosive Comic Header — P5 Triple Diagonal Slice */
   .topbar {
-    min-height: 54px;
+    min-height: 56px;
     flex-shrink: 0;
     padding: 6px 14px;
-    background: linear-gradient(108deg, var(--black) 0%, var(--black) 33%, var(--crimson) 33.3%, var(--crimson) 67%, var(--black) 67.3%, var(--black) 100%);
-    border-bottom: 3px solid var(--white);
+    background:
+      radial-gradient(rgba(11, 11, 14, 0.22) 1px, transparent 1px),
+      linear-gradient(112deg,
+        var(--black) 0%, var(--black) 29.6%,
+        var(--white) 29.8%, var(--white) 30.3%,
+        var(--crimson) 30.5%, var(--crimson) 68.8%,
+        var(--white) 69.0%, var(--white) 69.5%,
+        var(--black) 69.7%, var(--black) 100%);
+    background-size: 9px 9px, 100% 100%;
+    border-bottom: 3.5px solid var(--white);
+    box-shadow: 0 3px 0 var(--crimson);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    position: relative;
+    z-index: 30;
   }
 
   .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .window-lights { display: none; }
   .divider-v { width: 2px; height: 18px; background-color: rgba(255,255,255,0.35); transform: skewX(-12deg); flex-shrink: 0; }
 
-  /* Ransom-Note Tilted Brand */
+  /* Ransom-Note Tilted Brand — Sharper P5 Newspaper Cutout */
   .p5-logo {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
-    transform: rotate(-2deg);
+    gap: 2.5px;
+    transform: rotate(-2.5deg);
     flex-shrink: 0;
+    filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.85));
   }
   .p5-char {
     font-family: var(--font-display);
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 900;
     line-height: 1;
-    padding: 4px 5px;
+    padding: 4px 5.5px;
     background-color: var(--white);
     color: var(--black);
-    border: 2px solid var(--black);
-    box-shadow: 2px 2px 0 var(--crimson);
+    border: 2.5px solid var(--black);
+    box-shadow: 2.5px 2.5px 0 var(--crimson);
     display: inline-block;
   }
   .p5-char.alt {
     background-color: var(--crimson);
     color: var(--white);
-    transform: rotate(5deg) translateY(-1px);
-    box-shadow: 2px 2px 0 var(--white);
+    border-color: var(--white);
+    transform: rotate(6deg) translateY(-1.5px);
+    box-shadow: 2.5px 2.5px 0 var(--black);
   }
-  .p5-char.tilted { transform: rotate(-5deg) translateY(1px); }
+  .p5-char.tilted { transform: rotate(-6deg) translateY(1.5px); }
 
   .session-trigger {
     appearance: none;
@@ -426,15 +439,16 @@
   [data-theme="dark"] .ohlc-strip { border-bottom-color: rgba(255,255,255,0.22); }
 
   .price-hero { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
-  .price-close {
-    font-family: var(--font-display);
-    font-size: 26px;
-    font-weight: 900;
-    font-style: italic;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-    color: var(--text-on-stage);
-  }
+    .price-close {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-on-stage);
+      text-shadow: 2px 2px 0 rgba(230, 0, 18, 0.24);
+    }
   .price-chg {
     font-family: var(--font-mono);
     font-size: 12px;
@@ -624,20 +638,38 @@
     min-width: 18px;
   }
 
-  /* Right Phantom Inspector */
+  /* Right Phantom Inspector — Authentic P5 Command Menu Deck */
   .inspector {
     background-color: var(--panel-bg);
-    border-left: 3px solid var(--crimson);
+    background-image:
+      radial-gradient(rgba(230, 0, 18, 0.16) 1.15px, transparent 1.15px),
+      linear-gradient(168deg, #16090C 0%, #0C0C10 42%, #0A0A0E 100%);
+    background-size: 11px 11px, 100% 100%;
+    border-left: 3.5px solid var(--white);
+    box-shadow: inset 3px 0 0 var(--crimson);
     display: flex;
     flex-direction: column;
     min-height: 0;
     overflow: hidden;
+    position: relative;
   }
-  .insp-section { padding: 11px 14px; border-bottom: 2px solid rgba(255,255,255,0.14); flex-shrink: 0; }
+  .insp-section {
+    padding: 12px 14px;
+    border-bottom: 2.5px solid rgba(255, 255, 255, 0.22);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .insp-section::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2.5px;
+    width: 44%; height: 2.5px;
+    background: var(--crimson);
+  }
   .insp-label {
     font-size: 11px;
     font-weight: 900;
-    color: var(--cyan);
+    color: var(--yellow);
     margin-bottom: 9px;
     display: flex;
     align-items: center;
@@ -647,47 +679,59 @@
   .insp-label > span:first-child {
     display: inline-block;
     font-family: var(--font-display);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 900;
     font-style: italic;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     background-color: var(--crimson);
     color: var(--white);
-    padding: 2px 9px;
-    border: 1.5px solid var(--white);
-    transform: rotate(-2deg) skewX(-8deg);
-    box-shadow: 2px 2px 0 var(--white);
+    padding: 3px 13px 3px 10px;
+    border: 2px solid var(--white);
+    transform: rotate(-2.5deg) skewX(-10deg);
+    box-shadow: 3px 3px 0 var(--white);
+    clip-path: polygon(0 0, 100% 4%, 94% 100%, 2% 96%);
   }
   .equity-value {
     font-family: var(--font-display);
-    font-size: 26px;
+    font-size: 29px;
     font-weight: 900;
     font-style: italic;
     letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
     color: var(--white);
+    text-shadow: 3px 3px 0 var(--crimson);
     display: inline-block;
+    background: rgba(11, 11, 14, 0.92);
+    padding: 1px 6px 1px 2px;
   }
   .equity-sub {
-    margin-top: 2px;
+    margin-top: 3px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 900;
+    background: rgba(11, 11, 14, 0.78);
+    padding: 2px 6px;
+    border-left: 3px solid var(--white);
   }
-  .kv-grid { margin-top: 9px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .kv-grid { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .kv-item {
-    background-color: var(--surface-bg);
-    border: 1.5px solid rgba(255, 255, 255, 0.22);
-    border-left: 3px solid var(--crimson);
+    background-color: #0F0F15;
+    border: 2px solid var(--white);
+    border-left: 4px solid var(--crimson);
+    box-shadow: 3px 3px 0 #000000, 4px 4px 0 rgba(230, 0, 18, 0.65);
     padding: 5px 8px;
     display: flex;
     flex-direction: column;
     gap: 2px;
+    transform: skewX(-5deg);
+    transition: transform 90ms ease, border-color 90ms ease;
   }
-  .kv-k { font-size: 10.5px; color: var(--text-tertiary); font-weight: 700; }
-  .kv-v { font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--white); }
+  .kv-item > * { transform: skewX(5deg); }
+  .kv-item:hover { border-color: var(--yellow); transform: skewX(-5deg) translate(-1px, -1px); }
+  .kv-k { font-size: 10.5px; color: var(--text-secondary); font-weight: 800; letter-spacing: 0.02em; }
+  .kv-v { font-family: var(--font-mono); font-size: 12.5px; font-weight: 900; color: var(--white); }
 
   /* Unified Order Ticket */
   .order-ticket { display: flex; flex-direction: column; gap: 8px; }
@@ -730,29 +774,45 @@
     font-family: var(--font-mono); font-size: 12.5px; font-weight: 800; text-align: right; outline: none;
   }
 
-  .order-action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .order-action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   .btn-order-buy, .btn-order-sell {
     appearance: none;
-    border: 2px solid var(--white);
-    height: 36px;
-    font-family: inherit;
-    font-size: 13px;
+    border: 2.5px solid var(--white);
+    height: 40px;
+    font-family: var(--font-display);
+    font-size: 13.5px;
     font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.04em;
     color: #fff;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    transform: skewX(-8deg);
-    transition: transform 80ms ease, filter 100ms ease;
+    transform: skewX(-10deg) rotate(-0.8deg);
+    transition: transform 90ms var(--ease), box-shadow 90ms var(--ease), filter 90ms ease;
+    text-shadow: 1.5px 1.5px 0 #0B0B0E;
   }
-  .btn-order-buy { background: var(--up); box-shadow: 3px 3px 0 var(--white); }
-  .btn-order-sell { background: var(--down); box-shadow: 3px 3px 0 var(--white); }
-  .btn-order-buy:hover:not(:disabled), .btn-order-sell:hover:not(:disabled) { filter: brightness(1.12); }
-  .btn-order-buy:active:not(:disabled), .btn-order-sell:active:not(:disabled) { transform: skewX(-8deg) translate(2px, 2px); box-shadow: none; }
-  .btn-order-buy:disabled, .btn-order-sell:disabled { opacity: 0.35; cursor: not-allowed; }
-  .btn-order-buy kbd, .btn-order-sell kbd { border-color: rgba(255,255,255,0.5); color: #fff; background: rgba(0,0,0,0.35); }
+  .btn-order-buy {
+    background: linear-gradient(135deg, #E60012 0%, #B5000E 100%);
+    box-shadow: 3.5px 3.5px 0 #0B0B0E, 5.5px 5.5px 0 var(--white);
+  }
+  .btn-order-sell {
+    background: linear-gradient(135deg, #16A34A 0%, #0F7636 100%);
+    box-shadow: 3.5px 3.5px 0 #0B0B0E, 5.5px 5.5px 0 var(--white);
+  }
+  .btn-order-buy:hover:not(:disabled), .btn-order-sell:hover:not(:disabled) {
+    filter: brightness(1.14);
+    transform: skewX(-10deg) rotate(-0.8deg) translate(-1px, -2px);
+    box-shadow: 4.5px 4.5px 0 #0B0B0E, 7px 7px 0 var(--yellow);
+  }
+  .btn-order-buy:active:not(:disabled), .btn-order-sell:active:not(:disabled) {
+    transform: skewX(-10deg) rotate(0deg) translate(3px, 3px);
+    box-shadow: none;
+  }
+  .btn-order-buy:disabled, .btn-order-sell:disabled { opacity: 0.34; cursor: not-allowed; filter: grayscale(0.5); }
+  .btn-order-buy kbd, .btn-order-sell kbd { border-color: #FFFFFF; color: var(--yellow); background: #0B0B0E; font-style: normal; }
 
   .custody-card {
     background-color: var(--surface-bg);
@@ -1199,15 +1259,17 @@
   }
   .p5-cutin-ribbon.loss .p5-cutin-star { color: var(--cyan); }
 
-  /* Subtle P5 diagonal comic sheen on chart canvas backdrop */
+  /* Subtle P5 diagonal comic sheen + crisp ink corner framing on chart backdrop */
   .canvas-wrap::before {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
     background:
-      linear-gradient(135deg, rgba(230, 0, 18, 0.045) 0%, transparent 18%),
-      linear-gradient(315deg, rgba(11, 11, 14, 0.04) 0%, transparent 20%);
+      radial-gradient(rgba(11, 11, 14, 0.055) 1px, transparent 1px),
+      linear-gradient(135deg, rgba(230, 0, 18, 0.06) 0%, transparent 16%),
+      linear-gradient(315deg, rgba(11, 11, 14, 0.06) 0%, transparent 18%);
+    background-size: 14px 14px, 100% 100%, 100% 100%;
   }
 
     /* === V2.3: 10x 满仓闯关 · 《FX战士久留美》纯视觉打击感与反杠杆战损卡 === */
@@ -1588,10 +1650,12 @@
     }
     .fx-center-damage.down .fx-cd-sub { border-color: #FF2A3C; color: #FFD1D6; }
 
-    /* === V3.0: 屏幕玻璃碎裂特效层（浮亏>=5% 轻裂，>=8% 全屏严重爆碎） === */
+    /* === V3.0: 屏幕玻璃碎裂特效层（V4.7 优化：右栏资产区柔和淡出，保留震慑同时确保浮亏数字清晰可读） === */
     .fx-glass-crack {
       position: fixed; inset: 0; pointer-events: none; z-index: 938;
       opacity: 0; transition: opacity 0.25s ease;
+      -webkit-mask-image: radial-gradient(ellipse 32% 48% at 88% 34%, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.55) 55%, #000 100%);
+      mask-image: radial-gradient(ellipse 32% 48% at 88% 34%, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.55) 55%, #000 100%);
     }
     .fx-glass-crack svg { width: 100%; height: 100%; display: block; }
     .fx-glass-crack .crack-stage1 { opacity: 0; transition: opacity 0.25s ease; }
@@ -2244,12 +2308,17 @@
       display: none;
       margin-top: 10px;
       padding: 12px;
-      background: linear-gradient(155deg, rgba(24, 24, 34, 0.96), rgba(12, 12, 18, 0.98));
-      border: 2px solid rgba(255, 230, 0, 0.42);
-      border-left: 5px solid #D91124;
-      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+      background:
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(155deg, #17080B 0%, #0D0D12 58%, #09090D 100%);
+      background-size: 9px 9px, 100% 100%;
+      border: 2.5px solid #FFFFFF;
+      border-left: 6px solid #E60012;
+      box-shadow: 5px 5px 0 #000000, 7px 7px 0 #E60012;
       flex-direction: column;
       gap: 9px;
+      position: relative;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
     }
     body.mode-gauntlet .gauntlet-intel-card {
       display: flex;
@@ -2260,47 +2329,67 @@
       justify-content: space-between;
       font-size: 11.5px;
       font-weight: 900;
+      font-style: italic;
       letter-spacing: 0.06em;
-      color: #FFE600;
+      color: #FFFFFF;
+      text-shadow: 1.5px 1.5px 0 #E60012;
       text-transform: uppercase;
     }
     .gi-badge {
-      padding: 2px 7px;
+      padding: 2px 8px;
       font-size: 10.5px;
       font-weight: 900;
-      background: #D91124;
+      background: #E60012;
       color: #FFFFFF;
-      transform: skewX(-10deg);
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 2px 2px 0 #000000;
+      transform: skewX(-12deg) rotate(-1deg);
     }
     .gi-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
+      gap: 8px;
     }
     .gi-cell {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      padding: 7px 9px;
+      background: #0F0F15;
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      border-left: 3px solid #E60012;
+      box-shadow: 2.5px 2.5px 0 #000000;
+      padding: 6px 9px;
+      transform: skewX(-5deg);
     }
+    .gi-cell > * { transform: skewX(5deg); }
     .gi-lbl {
       font-size: 10px;
-      color: #94A3B8;
+      font-weight: 800;
+      color: #C7CBE0;
       margin-bottom: 2px;
     }
     .gi-val {
       font-family: "Impact", "Arial Black", monospace;
-      font-size: 15px;
-      color: #F8FAFC;
+      font-style: italic;
+      font-size: 16px;
+      color: #FFFFFF;
       letter-spacing: 0.02em;
+      text-shadow: 1.5px 1.5px 0 #000000;
     }
     .gi-val.gold { color: #FFE600; }
     .gi-val.danger { color: #FF3B4E; }
     .gi-rule-tip {
       font-size: 11px;
       line-height: 1.55;
-      color: #CBD5E1;
+      color: #E2E5F2;
       padding-top: 6px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      border-top: 1.5px dashed rgba(255, 255, 255, 0.25);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fx-shake-1, .fx-shake-2, .fx-shake-3, .fx-limit-up, .fx-limit-down,
+      .fx-slam-up-mid, .fx-slam-up-heavy, .fx-slam-down-mid, .fx-slam-down-heavy,
+      .fx-danger-mist.pulsing, .fx-glass-crack.lvl2 svg, .g-timer-num.urgent,
+      .g-bomb-icon.danger, .audio-ctrl.locked {
+        animation: none !important;
+      }
+      .fx-manga-invert.flash-on { opacity: 0.18 !important; }
     }
 
     /* === V4.0 轻快版「全·仓·买·入」四字进场演出（比强制平仓更轻、更快、更通透） === */
@@ -4698,12 +4787,15 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
 
+    const _lastPriceYForAxis = bars.length ? priceToY(bars[bars.length - 1].close) : -9999;
     for (let i = 0; i <= 5; i++) {
       const p = maxP - (i / 5) * (maxP - minP);
       const y = Math.floor(priceToY(p)) + 0.5;
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(m.plotW, y); ctx.stroke();
-      ctx.fillStyle = colAxis;
-      ctx.fillText(p.toFixed(2), m.plotW + 8, y);
+      if (Math.abs(y - _lastPriceYForAxis) >= 13) {
+        ctx.fillStyle = colAxis;
+        ctx.fillText(p.toFixed(2), m.plotW + 8, y);
+      }
     }
 
     ctx.strokeStyle = cssVar('--border-hairline');
