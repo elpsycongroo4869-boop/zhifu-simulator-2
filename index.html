@@ -2,7 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="theme-color" content="#0B0B0E" />
 <title>致富模拟器2 V4.6 · P5 漫画结算弹窗与战报海报版</title>
 <style>
   :root {
@@ -2342,19 +2344,30 @@
       100% { opacity: 1; transform: skewX(-12deg) scale(1) translateY(0); }
     }
 
-    /* === V4.3 真·原生竖屏一屏手游级手机适配 (body.view-mobile) === */
+    /* === V4.3 真·原生竖屏一屏手游级手机适配 (body.view-mobile) + V4.6.1 安卓/K80 兼容加固 === */
+    html:has(body.view-mobile) {
+      overscroll-behavior: none !important;
+      -webkit-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
+    }
     body.view-mobile {
       overflow: hidden !important;
       background: #0B0B0E !important;
       padding: 0 !important;
       margin: 0 !important;
       touch-action: manipulation;
+      overscroll-behavior: none !important;
+      -webkit-tap-highlight-color: transparent !important;
+      -webkit-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
     }
     body.view-mobile .app-shell,
     body.view-mobile .window-frame {
       width: 100% !important;
-      max-width: 440px !important;
+      max-width: min(440px, 100vw) !important;
+      height: 100vh !important;
       height: 100dvh !important;
+      max-height: 100vh !important;
       max-height: 100dvh !important;
       margin: 0 auto !important;
       padding: 0 !important;
@@ -2366,12 +2379,12 @@
       overflow: hidden !important;
       box-shadow: 0 0 40px rgba(0,0,0,0.65) !important;
     }
-    /* 1) 极简单行顶栏 (42px) */
+    /* 1) 极简单行顶栏 (42px + 顶部安全区避让挖孔/状态栏) */
     body.view-mobile .topbar {
       flex: none !important;
-      height: 42px !important;
-      min-height: 42px !important;
-      padding: 0 8px !important;
+      height: auto !important;
+      min-height: calc(42px + env(safe-area-inset-top, 0px)) !important;
+      padding: env(safe-area-inset-top, 0px) 8px 0 !important;
       gap: 6px !important;
       display: flex !important;
       align-items: center !important;
@@ -2385,6 +2398,7 @@
       align-items: center !important;
       gap: 5px !important;
       flex-wrap: nowrap !important;
+      min-width: 0 !important;
     }
     body.view-mobile .window-lights,
     body.view-mobile .divider-v,
@@ -11070,11 +11084,13 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    // V3.5 音频控件绑定 + 浏览器首次交互自动解锁 AudioContext
+    // V3.5 音频控件绑定 + 浏览器首次交互自动解锁 AudioContext（兼容安卓微信/小米浏览器）
     const unlockOnce = () => {
       SoundEngine.unlock();
     };
     window.addEventListener('pointerdown', unlockOnce, { passive: true });
+    window.addEventListener('touchend', unlockOnce, { passive: true });
+    window.addEventListener('click', unlockOnce, { passive: true });
     window.addEventListener('keydown', unlockOnce, { passive: true });
 
     const muteBtn = $('audioMuteBtn');
@@ -11099,14 +11115,24 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     }
     SoundEngine.syncUI();
 
-    // V4.1 网页版 / 手机版 一键切换（窄屏自动启用手机竖屏排版）
+    // V4.1 网页版 / 手机版 一键切换（窄屏或 ?mode=mobile 自动启用手机竖屏排版，安卓地址栏伸缩时重绘）
     const viewBtn = $('viewModeBtn');
     const applyViewMode = (isMobile) => {
       document.body.classList.toggle('view-mobile', !!isMobile);
       if (viewBtn) viewBtn.textContent = isMobile ? '网页版' : '手机版';
       setTimeout(() => { if (typeof drawChart === 'function') drawChart(); }, 80);
     };
-    if (window.innerWidth <= 820) applyViewMode(true);
+    const _urlParams = new URLSearchParams(window.location.search);
+    const _forceMobile = _urlParams.get('mode') === 'mobile';
+    const _forceDesktop = _urlParams.get('mode') === 'desktop';
+    if (_forceMobile || (!_forceDesktop && window.innerWidth <= 820)) applyViewMode(true);
+    const _onMobileViewportChange = () => {
+      if (typeof drawChart === 'function') setTimeout(() => drawChart(), 120);
+    };
+    window.addEventListener('orientationchange', _onMobileViewportChange, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', _onMobileViewportChange, { passive: true });
+    }
     if (viewBtn) {
       viewBtn.addEventListener('click', (e) => {
         e.stopPropagation();
